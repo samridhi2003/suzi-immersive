@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suzi — Generative &amp; Shareable Financial Instruments</title>
+  <meta name="description" content="Suzi generates financial instruments and markets on the fly — LLMs coordinating liquidity and execution across 25+ protocols." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== PRELOADER ===================== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <svg class="preloader__mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M7.90039 18.6299C13.1284 18.6299 17.367 22.8677 17.3672 28.0957C17.3671 31.3993 15.6735 34.3054 13.1084 35.999C6.73812 34.2712 1.72353 29.2536 0 22.8818C1.69413 20.3203 4.59946 18.6301 7.90039 18.6299ZM28.1025 18.6299C31.404 18.6299 34.3098 20.3207 36.0039 22.8828C34.28 29.2546 29.2651 34.2716 22.8945 35.999C20.3302 34.3053 18.6368 31.3989 18.6367 28.0957C18.6369 22.868 22.8749 18.6304 28.1025 18.6299ZM13.1201 0C15.6789 1.69473 17.3672 4.59772 17.3672 7.89648C17.3669 13.1244 13.1284 17.3623 7.90039 17.3623C4.60003 17.3621 1.69523 15.6721 0.000976562 13.1113C1.72774 6.73973 6.74714 1.7241 13.1201 0ZM22.8838 0C29.2569 1.72394 34.275 6.73975 36.002 13.1113C34.3076 15.672 31.4029 17.3623 28.1025 17.3623C22.875 17.3618 18.637 13.1241 18.6367 7.89648C18.6367 4.59789 20.3254 1.69477 22.8838 0Z" fill="url(#pl_grad)"/>
+        <defs>
+          <radialGradient id="pl_grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18.002 17.9995) rotate(90) scale(17.9995 18.002)">
+            <stop offset="0.32" stop-color="#ff4da9"/><stop offset="1" stop-color="#ff99d6"/>
+          </radialGradient>
+        </defs>
+      </svg>
+      <div class="preloader__count"><span id="preloader-count">00</span></div>
+      <div class="preloader__hint">coordinating liquidity</div>
+    </div>
+  </div>
+
+  <!-- ===================== CURSOR ===================== -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+    <div class="cursor__label"></div>
+  </div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#hero" data-scroll-to="#hero" data-cursor="link">
+      <svg class="nav__mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M7.90039 18.6299C13.1284 18.6299 17.367 22.8677 17.3672 28.0957C17.3671 31.3993 15.6735 34.3054 13.1084 35.999C6.73812 34.2712 1.72353 29.2536 0 22.8818C1.69413 20.3203 4.59946 18.6301 7.90039 18.6299ZM28.1025 18.6299C31.404 18.6299 34.3098 20.3207 36.0039 22.8828C34.28 29.2546 29.2651 34.2716 22.8945 35.999C20.3302 34.3053 18.6368 31.3989 18.6367 28.0957C18.6369 22.868 22.8749 18.6304 28.1025 18.6299ZM13.1201 0C15.6789 1.69473 17.3672 4.59772 17.3672 7.89648C17.3669 13.1244 13.1284 17.3623 7.90039 17.3623C4.60003 17.3621 1.69523 15.6721 0.000976562 13.1113C1.72774 6.73973 6.74714 1.7241 13.1201 0ZM22.8838 0C29.2569 1.72394 34.275 6.73975 36.002 13.1113C34.3076 15.672 31.4029 17.3623 28.1025 17.3623C22.875 17.3618 18.637 13.1241 18.6367 7.89648C18.6367 4.59789 20.3254 1.69477 22.8838 0Z" fill="url(#nav_grad)"/>
+        <defs>
+          <radialGradient id="nav_grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18.002 17.9995) rotate(90) scale(17.9995 18.002)">
+            <stop offset="0.32" stop-color="#ff4da9"/><stop offset="1" stop-color="#ff99d6"/>
+          </radialGradient>
+        </defs>
+      </svg>
+      <span class="nav__wordmark">suzi</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#instruments" data-scroll-to="#instruments" data-cursor="link">Instruments</a>
+      <a href="#vision" data-scroll-to="#vision" data-cursor="link">Vision</a>
+      <a href="#how" data-scroll-to="#how" data-cursor="link">How it works</a>
+    </nav>
+    <a class="nav__cta magnetic" href="#waitlist" data-scroll-to="#waitlist" data-cursor="hide">
+      <span class="nav__cta-text">Join waitlist</span>
+    </a>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <canvas class="hero__canvas" id="gl"></canvas>
+    <div class="hero__fallback" aria-hidden="true"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow" data-intro>
+        <span class="hero__eyebrow-dot"></span>
+        by SendAI · backed by Solana Labs
+      </p>
+      <h1 class="hero__title">
+        <span class="hero__line"><span class="hero__line-inner" data-intro-line>generative &amp;</span></span>
+        <span class="hero__line"><span class="hero__line-inner" data-intro-line><em>shareable</em></span></span>
+        <span class="hero__line"><span class="hero__line-inner" data-intro-line>financial instruments</span></span>
+      </h1>
+      <p class="hero__sub" data-intro>
+        Markets generated on the fly. LLMs coordinating liquidity &amp;
+        execution across <span class="hero__sub-em">25+ protocols</span> — for
+        <span class="hero__type"><span id="typewriter">memecoins</span><span class="hero__caret"></span></span>
+      </p>
+      <div class="hero__actions" data-intro>
+        <a class="btn btn--primary magnetic" href="#waitlist" data-scroll-to="#waitlist" data-cursor="hide">
+          <span>Join the waitlist</span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost magnetic" href="#instruments" data-scroll-to="#instruments" data-cursor="hide">
+          <span>See instruments</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__foot" data-intro>
+      <div class="hero__scroll-hint">
+        <span class="hero__scroll-line"></span>
+        <span>scroll</span>
+      </div>
+      <p class="hero__foot-note">a programmable contract or asset that moves<br/>value, risk &amp; yield across markets</p>
+    </div>
+  </section>
+
+  <!-- ===================== MARQUEE ===================== -->
+  <section class="marquee-zone">
+    <div class="marquee marquee--outline" data-marquee data-speed="1">
+      <div class="marquee__track">
+        <span>research <i>·</i> execute <i>·</i> share <i>·</i> repeat <i>·</i>&nbsp;</span>
+        <span>research <i>·</i> execute <i>·</i> share <i>·</i> repeat <i>·</i>&nbsp;</span>
+      </div>
+    </div>
+    <div class="marquee marquee--fill" data-marquee data-speed="-1">
+      <div class="marquee__track">
+        <span>twenty-four-seven <i>·</i> on-chain <i>·</i> autonomous <i>·</i> composable <i>·</i>&nbsp;</span>
+        <span>twenty-four-seven <i>·</i> on-chain <i>·</i> autonomous <i>·</i> composable <i>·</i>&nbsp;</span>
+      </div>
+    </div>
+
+    <div class="protocols">
+      <p class="protocols__label">coordinating across 25+ protocols</p>
+      <div class="protocols__belt">
+        <div class="protocols__row" id="protocols-row"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VISION ===================== -->
+  <section class="vision" id="vision">
+    <div class="vision__index">01 — vision</div>
+    <h2 class="vision__text" data-words>
+      What if a market could be <em>spoken</em> into existence? Suzi turns
+      intent into instruments — generating, pricing &amp; executing them
+      while you <em>sleep</em>.
+    </h2>
+    <div class="vision__orb" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===================== INSTRUMENTS (horizontal) ===================== -->
+  <section class="instruments" id="instruments">
+    <div class="instruments__pin">
+      <div class="instruments__head">
+        <div class="instruments__index">02 — instruments</div>
+        <h2 class="instruments__title">Born in conversation,<br/><em>deployed in seconds</em></h2>
+        <div class="instruments__progress"><span id="instruments-bar"></span></div>
+      </div>
+      <div class="instruments__track" id="instruments-track">
+
+        <article class="card" data-accent="blue" data-cursor="drag">
+          <div class="card__bg"></div>
+          <div class="card__top">
+            <span class="card__num">№ 01</span>
+            <span class="card__tag">yield</span>
+          </div>
+          <h3 class="card__name">USDT Yield<br/><em>Optimiser</em></h3>
+          <p class="card__desc">Continuously rebalances stablecoin liquidity toward the deepest yield across lending markets — auditable, every block.</p>
+          <div class="card__meta">
+            <span>Kamino · Loopscale</span>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <article class="card" data-accent="coral" data-cursor="drag">
+          <div class="card__bg"></div>
+          <div class="card__top">
+            <span class="card__num">№ 02</span>
+            <span class="card__tag">perps</span>
+          </div>
+          <h3 class="card__name">HL Grid<br/><em>Bot</em></h3>
+          <p class="card__desc">A self-tuning grid on Hyperliquid that breathes with volatility — widening in chop, tightening in trend.</p>
+          <div class="card__meta">
+            <span>Hyperliquid · Drift</span>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <article class="card" data-accent="amber" data-cursor="drag">
+          <div class="card__bg"></div>
+          <div class="card__top">
+            <span class="card__num">№ 03</span>
+            <span class="card__tag">prediction</span>
+          </div>
+          <h3 class="card__name">Polymarket<br/><em>Whale Copy</em></h3>
+          <p class="card__desc">Mirrors conviction-weighted positions of the sharpest prediction-market wallets, sized to your risk.</p>
+          <div class="card__meta">
+            <span>Polymarket · Kalshi</span>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <article class="card" data-accent="green" data-cursor="drag">
+          <div class="card__bg"></div>
+          <div class="card__top">
+            <span class="card__num">№ 04</span>
+            <span class="card__tag">liquidity</span>
+          </div>
+          <h3 class="card__name">Memecoin<br/><em>Trend LP</em></h3>
+          <p class="card__desc">Provides liquidity only while momentum holds — entering trends early, exiting before they exhaust.</p>
+          <div class="card__meta">
+            <span>Jupiter · Meteora · Raydium</span>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <article class="card card--ghost" data-cursor="drag">
+          <h3 class="card__name card__name--ghost">Yours is<br/><em>unwritten</em></h3>
+          <p class="card__desc">Describe it. Suzi generates it.</p>
+          <a class="btn btn--primary magnetic" href="#waitlist" data-scroll-to="#waitlist" data-cursor="hide"><span>Generate yours</span></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOW ===================== -->
+  <section class="how" id="how">
+    <div class="how__index">03 — how suzi works</div>
+    <ol class="how__list">
+      <li class="how__step" data-step>
+        <span class="how__num">1</span>
+        <div class="how__body">
+          <h3>Generate</h3>
+          <p>Describe an outcome in plain language. Suzi composes the instrument — strategy, venues, guardrails — on the fly.</p>
+        </div>
+      </li>
+      <li class="how__step" data-step>
+        <span class="how__num">2</span>
+        <div class="how__body">
+          <h3>Execute</h3>
+          <p>Agents research and trade 24/7 across 25+ protocols, coordinating liquidity and execution while you sleep.</p>
+        </div>
+      </li>
+      <li class="how__step" data-step>
+        <span class="how__num">3</span>
+        <div class="how__body">
+          <h3>Share</h3>
+          <p>Every instrument is a shareable object. Publish it, fork it, let others allocate to it.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===================== WAITLIST / FOOTER ===================== -->
+  <footer class="footer" id="waitlist">
+    <div class="footer__card">
+      <div class="footer__card-glow" aria-hidden="true"></div>
+      <h2 class="footer__title">The market you<br/><em>imagine</em> is waiting</h2>
+      <form class="footer__form" id="waitlist-form" autocomplete="off">
+        <input class="footer__input" id="waitlist-input" type="text" placeholder="your @telegram or email" aria-label="your telegram or email" required />
+        <button class="btn btn--dark magnetic" type="submit" data-cursor="hide"><span>Join waitlist</span></button>
+      </form>
+      <p class="footer__success" id="waitlist-success">✦ &nbsp;you're on the list — see you on the inside</p>
+    </div>
+
+    <div class="footer__base">
+      <div class="footer__brand">
+        <span class="footer__wordmark">suzi</span>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <span>Company</span>
+          <a href="https://sendai.fun" target="_blank" rel="noreferrer" data-cursor="link">SendAI</a>
+          <a href="https://www.suzi.trade/brand" target="_blank" rel="noreferrer" data-cursor="link">Brand kit</a>
+        </div>
+        <div class="footer__col">
+          <span>Social</span>
+          <a href="https://x.com/suzidottrade" target="_blank" rel="noreferrer" data-cursor="link">X / Twitter</a>
+        </div>
+      </div>
+      <p class="footer__legal">Twenty’26 Suzi Inc. — crafted in NYC &amp; India</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/gl.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
